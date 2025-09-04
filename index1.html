@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Page</title>
+    <style>
+        body {
+            background-color: lightslategray;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .image-slider {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            transition: background-image 1s ease-in-out;
+        }
+
+        .anniversary-card {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .spotify-card {
+      margin: 20px auto;
+      width: 320px;
+      height: 90px;
+      background-color: #0a3d40;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    .spotify-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+    }
+
+    .spotify-info {
+      text-align: left;
+      color: #fff;
+    }
+
+    .spotify-info h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .spotify-info p {
+      margin: 2px 0;
+      font-size: 13px;
+      color: #ddd;
+    }
+    .play-btn {
+        width: 40px;
+        height: 40px;
+        background: greenyellow;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .btn{
+    display:grid;place-items:center;
+    cursor:pointer;
+    user-select:none;
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.95)}
+
+  .icon-btn{
+    width:36px;
+    height:36px;
+    border-radius:14px;
+    outline:2px solid rgba(255,255,255,.65);
+    outline-offset:-6px;
+  }
+  .icon-btn svg{width:28px;height:28px}
+
+  .round{
+    width:50px;
+    height:50px;
+    border-radius:999px;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.25), inset 0 0 0 6px rgba(255,255,255,.6);
+  }
+  .round svg{width:44%;height:44%}
+  .round:hover{box-shadow:0 8px 22px rgba(0,0,0,.3), inset 0 0 0 6px rgba(255,255,255,.7)}
+  progress{
+    width:100%;
+    height:8px;
+    background:#2b6a80;
+    border-radius:6px;
+    overflow:hidden;
+    cursor:pointer;
+    margin-top:12px;
+    grid-column:1/-1;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:#fff;
+    border-radius:6px;
+    transition:width .2s linear;
+  }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #b3b3b3;
+            margin-top: 5px;
+        }
+
+        .anniversary-card h3 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            margin: 0 0 10px 0;
+        }
+
+        #timer {
+            font-size: 16px;
+            color: #b3b3b3;
+            margin-bottom: 20px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #444;
+            margin: 20px 0;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b3b3b3;
+            text-align: left;
+        }
+        
+        @media (min-width: 412px) {
+            .anniversary-card {
+                padding: 40px;
+            }
+        }
+        @media (min-width: 768px) {
+            .anniversary-card, .spotify-card {
+                max-width: 600px;
+            }
+            .image-slider {
+                height: 400px;
+                width: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="spotify-card">
+    <!-- Album Cover Image -->
+
+    <!-- Controls -->
+    <div class="spotify-card">
+    <img src="1.jpg" alt="cover">
+    <div class="spotify-info">
+      <h4>Bird Of Feather</h4>
+      <p>Lady Gaga, Bruno Mars</p>
+    </div>
+    <div class="btn round" id="playPause" title="Play/Pause">
+      <svg id="pauseIcon" viewBox="0 0 24 24" fill="none" stroke="#144f61" stroke-width="3" stroke-linecap="round">
+        <line x1="9" y1="6" x2="9" y2="18"></line>
+        <line x1="15" y1="6" x2="15" y2="18"></line>
+      </svg>
+      <svg id="playIcon" viewBox="0 0 24 24" fill="none" stroke="#144f61" stroke-width="3" stroke-linecap="round" style="display:none">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+    </div>
+    <div class="btn icon-btn" id="nextBtn" title="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 12 4 6 4 18 13 12"></polygon>
+        <line x1="20" y1="6" x2="20" y2="18"></line>
+      </svg>
+    </div>
+  </div>
+
+  <div class="progress" id="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- Hidden audio element -->
+<audio id="audio" src="bgsg.m4a"></audio>
+    </div>
+  </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-fill"></div>
+    </div>
+    
+    <div class="time-display">
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+<div class="image-slider" id="imageSlider"></div>
+
+<div class="anniversary-card">
+    <h3>Happy 1 Years And 2 Month Anniversary,Love! &#128149;</h3>
+    <div id="timer"></div>
+    <hr>
+    <p>Sometimes, words seem so small compared to what I feel for you, but I’ll try my best to capture the love that fills my heart whenever I think of you. You’re not only my girlfriend but also my partner, my inspiration, and my constant. Every day, I find more reasons to appreciate you, admire you, and, most importantly, love you even more.
+
+When I say “I love you,” I mean that I see everything beautiful in you—your kindness, your dreams, and even your unique quirks. I love how thoughtful you are, how you push yourself despite your struggles, and how you constantly strive to be your best. You remind me of the strength and resilience it takes to face challenges head-on, and I’m so proud of you for everything you accomplish, even if you can’t always see it yourself.</p>
+</div>
+
+<script>
+    const startDate = new Date('July 8, 2024 00:00:00');
+
+function updateTimer() {
+    const now = new Date();
+    const diff = now.getTime() - startDate.getTime();
+
+    // အချိန်တွေကို တွက်ချက်ခြင်း
+    const seconds = Math.floor(diff / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    const months = Math.floor(days / 30.44); // ပျမ်းမျှ လအရေအတွက်
+    const years = Math.floor(months / 12);
+
+    // ကျန်ရှိတဲ့ အချိန်တွေကို တွက်ချက်ခြင်း
+    const remainingMonths = months % 12;
+    const remainingDays = days % 30.44;
+    const remainingHours = hours % 24;
+    const remainingMinutes = minutes % 60;
+    const remainingSeconds = seconds % 60;
+
+    const timerElement = document.getElementById('timer');
+    timerElement.innerHTML = `${years} Yr, ${remainingMonths} Mo, ${Math.floor(remainingDays)} Dy, ${remainingHours} Hr, ${remainingMinutes} Min and ${remainingSeconds} Sec`;
+}
+
+// 1 စက္ကန့်တိုင်း update လုပ်ပေးရန်
+setInterval(updateTimer, 1000);
+
+// စတင်ချိန်မှာ ချက်ချင်း update လုပ်ပေးရန်
+updateTimer();
+
+    // Image slideshow logic
+    const images = [
+        "1.jpg",
+        "2.jpg",
+        "3.jpg",
+        "4.jpg",
+        "5.jpg",
+        "6.jpg",
+    ];
+    let currentIndex = 0;
+    const imageSlider = document.getElementById('imageSlider');
+
+    function changeImage() {
+        imageSlider.style.backgroundImage = `url('${images[currentIndex]}')`;
+        currentIndex = (currentIndex + 1) % images.length;
+    }
+
+    // Change image every 3 seconds
+    setInterval(changeImage, 3000);
+    // Set initial image
+    changeImage();
+
+     const audio = document.getElementById("audio");
+  const playPause = document.getElementById("playPause");
+  const playIcon = document.getElementById("playIcon");
+  const pauseIcon = document.getElementById("pauseIcon");
+  const progress = document.getElementById("progress");
+  const progressFill = document.getElementById("progressFill");
+
+  playPause.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      playIcon.style.display = "none";
+      pauseIcon.style.display = "block";
+    } else {
+      audio.pause();
+      playIcon.style.display = "block";
+      pauseIcon.style.display = "none";
+    }
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    const percent = (audio.currentTime / audio.duration) * 100;
+    progressFill.style.width = percent + "%";
+  });
+
+  progress.addEventListener("click", e => {
+    const rect = progress.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = percent * audio.duration;
+  });
+
+  function toggleData() {
+      const dataBox = document.getElementById("extraData");
+      const button = document.querySelector("button");
+
+      if (dataBox.classList.contains("hidden")) {
+        dataBox.classList.remove("hidden");
+        button.textContent = "Show Less";
+      } else {
+        dataBox.classList.add("hidden");
+        button.textContent = "Show More";
+      }
+    }
+</script>
+
+</body>
+</html>
